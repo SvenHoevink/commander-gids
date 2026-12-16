@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander Meesterklas — 7-stappen blauwdruk &amp; 8 geavanceerde principes</title>
+<meta name="description" content="Een visuele gids voor Magic: The Gathering Commander: bouw een deck in 7 stappen en leer 8 geavanceerde principes.">
+<meta name="theme-color" content="#0a0a12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a12; --bg2:#10101c; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --text:#e9e8f2; --muted:#9a98b2; --gold:#f5c542;
+  --w:#f8f1d4; --u:#4aa3ff; --b:#a678ff; --r:#ff5d5d; --g:#4cc97a;
+  --c-cmd:#f5c542; --c-land:#b98f55; --c-draw:#4aa3ff; --c-ramp:#4cc97a; --c-int:#ff5d5d; --c-theme:#a678ff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 600px at 10% -10%,rgba(166,120,255,.18),transparent 60%),
+  radial-gradient(800px 600px at 100% 10%,rgba(74,163,255,.14),transparent 60%),
+  radial-gradient(900px 700px at 50% 110%,rgba(255,93,93,.10),transparent 60%),var(--bg)}
+h1,h2,h3,h4{font-family:Cinzel,serif;line-height:1.15;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--w),var(--u),var(--b),var(--r),var(--g))}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,10,18,.72);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:.08em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.pips{display:inline-flex;gap:3px}
+.pip{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 0 8px currentColor}
+.pip.w{background:var(--w);color:var(--w)}.pip.u{background:var(--u);color:var(--u)}.pip.b{background:var(--b);color:var(--b)}.pip.r{background:var(--r);color:var(--r)}.pip.g{background:var(--g);color:var(--g)}
+.links{display:flex;gap:6px}
+.links a{font-size:.86rem;text-decoration:none;color:var(--muted);padding:7px 14px;border-radius:99px;transition:.2s;font-weight:500}
+.links a:hover,.links a.on{color:#fff;background:rgba(255,255,255,.09)}
+
+/* hero */
+.hero{position:relative;padding:110px 0 80px;text-align:center;overflow:hidden}
+.hero-art{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:.22;mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent);filter:saturate(1.2)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:8px 18px;border-radius:99px;background:var(--panel)}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:900;margin:26px 0 20px;background:linear-gradient(180deg,#fff 20%,#b9b4d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(166,120,255,.35)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--w),var(--u),var(--b),var(--r),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:640px;margin:0 auto 38px;font-size:1.15rem;color:var(--muted)}
+.cta{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:0 auto 54px}
+.cta a{position:relative;text-decoration:none;text-align:left;padding:26px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);transition:.3s;overflow:hidden}
+.cta a::before{content:"";position:absolute;inset:0;opacity:0;transition:.3s;background:linear-gradient(135deg,var(--a),transparent 70%)}
+.cta a:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 18px 50px -18px var(--a)}
+.cta a:hover::before{opacity:.22}
+.cta small{position:relative;color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+.cta b{position:relative;display:block;font-family:Cinzel,serif;font-size:1.5rem;margin:6px 0}
+.cta span{position:relative;color:var(--muted);font-size:.92rem}
+.stats{display:flex;justify-content:center;gap:clamp(20px,5vw,60px);flex-wrap:wrap}
+.stat b{display:block;font-family:Cinzel,serif;font-size:2.6rem;font-weight:900;color:var(--gold)}
+.stat span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* sections */
+section.part{padding:90px 0 40px;position:relative}
+.part-head{text-align:center;margin-bottom:56px}
+.part-head .tag{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--a);font-weight:700}
+.part-head h2{font-size:clamp(2rem,5vw,3.4rem);margin:12px 0 14px;font-weight:900}
+.part-head p{max-width:620px;margin:0 auto;color:var(--muted)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:30px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* card links */
+a.card{color:var(--accent,#fff);text-decoration:none;font-weight:600;border-bottom:1px dashed rgba(255,255,255,.35);transition:.15s;white-space:normal}
+a.card:hover{color:var(--gold);border-bottom-color:var(--gold);background:rgba(245,197,66,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-size:.86rem;transition:.2s}
+.chip:hover{background:rgba(255,255,255,.12);border-color:var(--ac,var(--gold));transform:translateY(-2px)}
+.chip a.card{border:0;color:var(--text)}
+code.kw{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:rgba(166,120,255,.14);border:1px solid rgba(166,120,255,.35);color:#d6c4ff;padding:3px 10px;border-radius:8px}
+#preview{position:fixed;z-index:200;width:250px;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity .15s,transform .15s;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7))}
+#preview.show{opacity:1;transform:none}
+#preview img{width:100%;border-radius:12px;display:block;background:#222;min-height:80px}
+
+/* deck composition */
+.deck{margin-bottom:70px}
+.deck h3{font-size:1.5rem;margin-bottom:6px}
+.deck .sub{color:var(--muted);margin-bottom:26px}
+.deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:100%;max-width:380px;margin:0 auto}
+.waffle i{aspect-ratio:5/7;border-radius:4px;background:var(--c);opacity:0;transform:scale(.4) rotate(-10deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s,filter .2s,box-shadow .2s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.waffle.in i{opacity:.92;transform:none}
+.waffle.dim i:not(.hl){opacity:.12!important;filter:grayscale(1)}
+.waffle i.hl{box-shadow:0 0 14px var(--c),inset 0 0 0 1px #fff;transform:scale(1.12)!important;z-index:2}
+.legend{display:flex;flex-direction:column;gap:8px}
+.legend button{all:unset;cursor:pointer;display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:center;padding:11px 14px;border-radius:12px;border:1px solid transparent;transition:.2s}
+.legend button:hover,.legend button.on{background:rgba(255,255,255,.07);border-color:var(--c)}
+.legend .sw{width:16px;height:22px;border-radius:3px;background:var(--c)}
+.legend b{font-family:Cinzel,serif;font-size:1.3rem;color:var(--c)}
+.legend small{color:var(--muted);display:block;font-size:.78rem;line-height:1.3}
+.bar100{display:flex;height:34px;border-radius:99px;overflow:hidden;margin-top:30px;border:1px solid var(--line)}
+.bar100 div{background:var(--c);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#0a0a12}
+
+/* steps */
+.timeline{position:relative;padding-left:0}
+.step{position:relative;display:grid;grid-template-columns:84px 1fr;gap:24px;margin-bottom:46px;--ac:var(--a)}
+.step::before{content:"";position:absolute;left:41px;top:84px;bottom:-46px;width:2px;background:linear-gradient(var(--a),transparent)}
+.step:last-child::before{display:none}
+.num{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:Cinzel,serif;font-size:2.4rem;font-weight:900;color:var(--a);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.14),rgba(255,255,255,.02));border:2px solid var(--a);box-shadow:0 0 40px -6px var(--a),inset 0 0 20px -8px var(--a);position:sticky;top:90px;align-self:start}
+.step-body{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;position:relative;overflow:hidden}
+.step-body::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),transparent)}
+.step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.step h3{font-size:1.7rem}
+.target{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);padding:6px 16px;border-radius:99px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.rule{color:var(--muted);margin-bottom:18px}
+.rule b{color:var(--text)}
+.step h4{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin:22px 0 10px;font-family:Inter,sans-serif;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mini{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mini h5{font-size:1rem;margin-bottom:4px;font-family:Cinzel,serif}
+.mini .big{font-family:Cinzel,serif;font-size:2.2rem;font-weight:900;color:var(--a);line-height:1}
+.mini p,.mini li{font-size:.92rem;color:var(--muted)}
+.mini li{margin-left:18px}
+.callout{border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0;font-size:.97rem}
+.callout.q{font-family:Cinzel,serif;font-size:1.1rem;font-style:italic}
+
+/* commander feature */
+.feature{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,transparent),transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:16px;padding:22px;margin-top:20px}
+.feature img{width:100%;border-radius:12px;box-shadow:0 20px 50px -10px rgba(0,0,0,.8);transition:.4s}
+.feature img:hover{transform:rotate(-2deg) scale(1.04)}
+.feature .badge{display:inline-block;background:var(--a);color:#111;font-weight:800;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.considered{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.considered .mini{opacity:.9}
+.considered .mini small{display:block;color:var(--a);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+
+/* ladder / meters */
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder .row{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:stretch}
+.ladder .lab{display:grid;place-items:center;font-family:Cinzel,serif;font-weight:900;border-radius:10px;background:color-mix(in srgb,var(--a) calc(var(--i)*22%),#14141f);border:1px solid var(--line)}
+.ladder .txt{padding:10px 14px;background:rgba(0,0,0,.22);border-radius:10px;font-size:.92rem;color:var(--muted)}
+.ladder .txt b{color:var(--text)}
+.meter{position:relative;height:16px;background:rgba(255,255,255,.08);border-radius:99px;margin:10px 0 6px;overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--a);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.meter-lab{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.eq .t{background:rgba(0,0,0,.3);border:1px solid var(--c);border-radius:12px;padding:10px 16px;text-align:center;min-width:84px}
+.eq .t b{display:block;font-family:Cinzel,serif;font-size:1.6rem;color:var(--c);line-height:1.1}
+.eq .t small{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.eq .o{font-size:1.6rem;color:var(--muted);font-weight:300}
+.flow{display:flex;flex-wrap:wrap;gap:10px;counter-reset:f}
+.flow div{flex:1 1 150px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;color:var(--muted);position:relative}
+.flow div::before{counter-increment:f;content:counter(f);display:block;font-family:Cinzel,serif;font-weight:900;font-size:1.4rem;color:var(--a);margin-bottom:2px}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fin .mini h5 a{border:0;color:var(--a)}
+
+/* principles */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:70px}
+.pgrid a{text-decoration:none;position:relative;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:.25s;overflow:hidden;min-height:122px}
+.pgrid a:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 14px 34px -14px var(--a)}
+.pgrid .n{font-family:Cinzel,serif;font-size:2.4rem;font-weight:900;color:var(--a);opacity:.9;line-height:1}
+.pgrid b{display:block;font-size:.92rem;margin-top:8px}
+.principle{margin-bottom:70px;--ac:var(--a)}
+.p-card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel)}
+.p-banner{position:relative;height:200px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 40%,#0a0a12),#0a0a12);background-size:cover;background-position:center 25%;display:flex;align-items:flex-end;padding:26px 32px}
+.p-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,rgba(10,10,18,.92))}
+.p-banner .bn{position:absolute;right:26px;top:6px;font-family:Cinzel,serif;font-size:8rem;font-weight:900;line-height:1;color:rgba(255,255,255,.14);-webkit-text-stroke:1px rgba(255,255,255,.2)}
+.p-banner div{position:relative}
+.p-banner small{color:var(--a);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
+.p-banner h3{font-size:clamp(1.7rem,4vw,2.5rem);margin-top:4px;font-weight:900}
+.p-body{padding:30px 34px 34px}
+.p-one{font-size:1.2rem;font-family:Cinzel,serif;color:var(--a);margin-bottom:18px;line-height:1.4}
+.p-body>p,.p-body li{color:#c7c5da}
+.p-body ul{margin:10px 0 10px 20px}
+.p-body li{margin:6px 0}
+.p-body h4{font-family:Inter,sans-serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin:24px 0 10px;font-weight:700}
+.p-ex{margin-top:24px;padding:20px 22px;border-radius:14px;background:color-mix(in srgb,var(--a) 9%,rgba(0,0,0,.25));border:1px solid color-mix(in srgb,var(--a) 30%,transparent)}
+.p-ex h4{margin-top:0}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:18px}
+.vs h5{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-family:Inter,sans-serif}
+.hbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.82rem}
+.hbar span{width:92px;color:var(--muted);flex:none}
+.hbar div{height:22px;border-radius:6px;background:var(--a);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:grid;align-items:center;padding-left:8px;font-weight:700;color:#0a0a12;font-size:.78rem}
+.hbar div.alt{background:#6c6a85;color:#fff}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pillars .mini b{display:block;font-family:Cinzel,serif;color:var(--a);font-size:1.05rem}
+.gradient-chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.gradient-chain span{flex:1 1 100px;text-align:center;padding:12px 8px;border-radius:10px;font-weight:700;font-size:.85rem;color:#0a0a12}
+.gradient-chain em{font-style:normal;color:var(--muted)}
+.loop{position:relative;width:min(100%,360px);height:290px;margin:18px auto}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .nd{position:absolute;width:130px;text-align:center;padding:10px;border-radius:12px;background:#15151f;border:1px solid var(--a);font-size:.78rem;box-shadow:0 0 22px -6px var(--a);transform:translate(-50%,-50%)}
+.loop .nd b{display:block;font-family:Cinzel,serif;color:var(--a);font-size:.9rem}
+.spin{animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.venn{position:relative;height:300px;max-width:360px;margin:14px auto}
+.venn div{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;text-align:center;mix-blend-mode:screen;border:2px solid;transition:.3s}
+.venn div:hover{transform:scale(1.05)}
+.venn .v1{left:0;top:0;background:rgba(76,201,122,.28);border-color:var(--g);padding:0 40% 25% 0}
+.venn .v2{right:0;top:0;background:rgba(74,163,255,.28);border-color:var(--u);padding:0 0 25% 40%}
+.venn .v3{left:19%;bottom:0;background:rgba(255,93,93,.28);border-color:var(--r);padding:35% 0 0 0}
+.venn .core{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-family:Cinzel,serif;font-weight:900;color:#fff;font-size:.8rem;z-index:3;text-align:center;text-shadow:0 0 12px #000}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px;font-family:Inter}
+.chart .ln{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.chart .draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s ease}
+.chart.in .draw{stroke-dashoffset:0}
+.chart .dot{opacity:0;transition:opacity .4s 1.8s}
+.chart.in .dot{opacity:1}
+.legend-inline{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend-inline i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.big-math{font-family:Cinzel,serif;font-size:1.25rem;text-align:center;padding:14px;color:var(--text)}
+.big-math b{color:var(--gold)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.85rem}
+footer p{max-width:700px;margin:8px auto}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,32,.85);color:#fff;display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(8px)}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media(max-width:860px){
+  .cta,.deck-grid,.cols,.versus,.pillars{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:1fr}.step::before{display:none}
+  .num{position:static;width:60px;height:60px;font-size:1.6rem}
+  .feature{grid-template-columns:1fr}.feature img{max-width:230px;margin:0 auto}
+  .links a{padding:7px 9px;font-size:.78rem}.brand span.t{display:none}
+  .p-banner .bn{font-size:5rem}
+  .step-body,.p-body{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="preview"><img alt=""></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="pips"><i class="pip w"></i><i class="pip u"></i><i class="pip b"></i><i class="pip r"></i><i class="pip g"></i></span><span class="t">COMMANDER MEESTERKLAS</span></a>
+    <div class="links">
+      <a href="#blauwdruk" data-sec="blauwdruk">I · Blauwdruk</a>
+      <a href="#principes" data-sec="principes">II · Principes</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-art" data-art="Hei Bai, Spirit of Balance"></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="pips"><i class="pip w"></i><i class="pip b"></i></span> Magic: The Gathering · Commander</span>
+    <h1>Commander<br><em>beheersen</em></h1>
+    <p class="lead">Van lege kaartenbak tot dominantie aan tafel: een <b>7-stappen blauwdruk</b> om je deck te bouwen en <b>8 geavanceerde principes</b> die je manier van denken veranderen.</p>
+    <div class="cta">
+      <a href="#blauwdruk" style="--a:var(--gold)"><small>Deel I</small><b>De Blauwdruk</b><span>Bouw een 100-kaarten deck in 7 stappen, van Commander tot goldfishing.</span></a>
+      <a href="#principes" style="--a:var(--b)"><small>Deel II</small><b>De 8 Principes</b><span>Multiplayer-effect, resilience, explosive ramp en nog 5 inzichten.</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="100">0</b><span>Kaarten</span></div>
+      <div class="stat"><b data-count="7">0</b><span>Stappen</span></div>
+      <div class="stat"><b data-count="8">0</b><span>Principes</span></div>
+      <div class="stat"><b data-count="38">0</b><span>Landen</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= DEEL I ======================= -->
+<section class="part" id="blauwdruk" style="--a:var(--gold)">
+<div class="wrap">
+  <div class="part-head reveal">
+    <div class="tag">Deel I</div>
+    <h2>De 7-Stappen Blauwdruk</h2>
+    <p>Volledige methode om een Commander-deck vanaf nul te bouwen. Voorbeelddeck: <a class="card" data-card="Hei Bai, Spirit of Balance" href="https://scryfall.com/search?q=!%22Hei%20Bai%2C%20Spirit%20of%20Balance%22" target="_blank" rel="noopener">Hei Bai, Spirit of Balance</a> (Wit/Zwart). Beweeg over een kaartnaam om de kaart te zien.</p>
+  </div>
+
+  <div class="deck panel reveal">
+    <h3>De verhoudingen van het eindresultaat</h3>
+    <p class="sub">100 kaarten, exact. Klik op een categorie om haar in het deck te markeren.</p>
+    <div class="deck-grid">
+      <div class="waffle" id="waffle"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="bar100" id="bar100"></div>
+  </div>
+
+  <div class="timeline">
+
+  <!-- Stap 1 -->
+  <article class="step reveal" style="--a:var(--c-cmd)">
+    <div class="num">1</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Kies je Commander</h3><span class="target">1 kaart</span></div>
+      <p class="rule">Een deck bestaat uit exact <b>100 kaarten</b> en mag alleen kaarten bevatten binnen de <b>kleuridentiteit</b> van je Commander. Twee vuistregels:</p>
+      <div class="cols">
+        <div class="mini"><h5>① Rule of Cool</h5><p>Kies een kaart die je qua illustratie, personage of mechaniek oprecht leuk vindt. Je gaat er veel tijd aan besteden.</p></div>
+        <div class="mini"><h5>② Speelplezier voor de tafel</h5><p>Vermijd commanders die tegenstanders blokkeren om het spel te spelen, zoals <a class="card" data-card="Sen Triplets" href="https://scryfall.com/search?q=!%22Sen%20Triplets%22" target="_blank" rel="noopener">Sen Triplets</a> of <a class="card" data-card="Urza, Lord High Artificer" href="https://scryfall.com/search?q=!%22Urza%2C%20Lord%20High%20Artificer%22" target="_blank" rel="noopener">Urza, Lord High Artificer</a> als stax-lock. Anders word je de <i>arch-enemy</i> van de tafel.</p></div>
+      </div>
+      <h4>De afweging (opties uit de video)</h4>
+      <div class="considered">
+        <div class="mini"><small>Jeskai</small><h5><a class="card" data-card="Sokka, Tenacious Tactician" href="https://scryfall.com/search?q=!%22Sokka%2C%20Tenacious%20Tactician%22" target="_blank" rel="noopener">Sokka, Tenacious Tactician</a></h5><p>Leuk met tokens en prowess, maar lastig bij te houden in een drukke bordstaat.</p></div>
+        <div class="mini"><small>Kleurloos</small><h5><a class="card" data-card="The Walls of Ba Sing Se" href="https://scryfall.com/search?q=!%22The%20Walls%20of%20Ba%20Sing%20Se%22" target="_blank" rel="noopener">The Walls of Ba Sing Se</a></h5><p>Te eendimensionaal, mist duidelijke winstcondities.</p></div>
+        <div class="mini"><small>Wit</small><h5><a class="card" data-card="Airbender Ascension" href="https://scryfall.com/search?q=!%22Airbender%20Ascension%22" target="_blank" rel="noopener">Airbender Ascension</a></h5><p>Sterk blink-thema, maar vraagt te veel opbouw voordat de waarde loskomt.</p></div>
+        <div class="mini"><small>Wit</small><h5><a class="card" data-card="Appa, Loyal Sky Bison" href="https://scryfall.com/search?q=!%22Appa%2C%20Loyal%20Sky%20Bison%22" target="_blank" rel="noopener">Appa, Loyal Sky Bison</a></h5><p>Krachtig en thematisch, maar de keuze valt uiteindelijk op een tweekleurige optie.</p></div>
+      </div>
+      <div class="feature">
+        <img data-card="Hei Bai, Spirit of Balance" alt="Hei Bai, Spirit of Balance" loading="lazy">
+        <div>
+          <span class="badge">Gekozen Commander</span>
+          <h3 style="font-size:1.6rem;margin-bottom:8px">Hei Bai, Spirit of Balance</h3>
+          <p class="rule" style="margin:0">Wit / Zwart. Wanneer Hei Bai het slagveld betreedt of aanvalt, mag je een <b>andere creature of artifact opofferen</b> om <b>twee +1/+1 counters</b> op hem te leggen. Verlaat hij het slagveld, dan verplaats je zijn counters naar een andere creature die je bestuurt.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stap 2 -->
+  <article class="step reveal" style="--a:var(--c-theme)">
+    <div class="num">2</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Thematische kaarten vinden</h3><span class="target">~40 → later ~24</span></div>
+      <p class="rule"><b>De trefwoorden-methode:</b> het belangrijkste geheim van sterke deckbuilding. Een goed deck draait en wint ook zonder dat je Commander op tafel ligt.</p>
+      <h4>1 · Ontleed je Commander</h4>
+      <p class="rule" style="margin-bottom:6px">Haal elke losse trigger, kost en mechaniek uit de tekst. Trefwoorden voor Hei Bai:</p>
+      <div class="chips">
+        <code class="kw">enters</code><code class="kw">attacks</code><code class="kw">sacrifice creature</code><code class="kw">sacrifice artifact</code><code class="kw">+1/+1 counters</code><code class="kw">leaves the battlefield</code><code class="kw">counters</code><code class="kw">target creature</code>
+      </div>
+      <h4>2 · Zoek overlappende synergie (cross-synergy)</h4>
+      <p class="rule" style="margin-bottom:10px">Kies geen kaarten die maar één ding doen, maar kaarten die meerdere thema's tegelijk raken.</p>
+      <div class="cols">
+        <div class="mini"><p><a class="card" data-card="Ozolith, the Shattered Spire" href="https://scryfall.com/search?q=!%22Ozolith%2C%20the%20Shattered%20Spire%22" target="_blank" rel="noopener">Ozolith, the Shattered Spire</a> ↔ <a class="card" data-card="The Ozolith" href="https://scryfall.com/search?q=!%22The%20Ozolith%22" target="_blank" rel="noopener">The Ozolith</a><br><i>versterken en bewaren +1/+1 counters</i></p></div>
+        <div class="mini"><p><a class="card" data-card="Resourceful Defense" href="https://scryfall.com/search?q=!%22Resourceful%20Defense%22" target="_blank" rel="noopener">Resourceful Defense</a> ↔ <a class="card" data-card="Together Forever" href="https://scryfall.com/search?q=!%22Together%20Forever%22" target="_blank" rel="noopener">Together Forever</a><br><i>verplaatsen counters, halen creatures terug</i></p></div>
+        <div class="mini"><p><a class="card" data-card="Recruiter of the Guard" href="https://scryfall.com/search?q=!%22Recruiter%20of%20the%20Guard%22" target="_blank" rel="noopener">Recruiter of the Guard</a><br><i>zoekt sleutelkaarten met power 2 of minder</i></p></div>
+        <div class="mini"><p><a class="card" data-card="Luminous Broodmoth" href="https://scryfall.com/search?q=!%22Luminous%20Broodmoth%22" target="_blank" rel="noopener">Luminous Broodmoth</a> ↔ <a class="card" data-card="Hofri Ghostforge" href="https://scryfall.com/search?q=!%22Hofri%20Ghostforge%22" target="_blank" rel="noopener">Hofri Ghostforge</a><br><i>extra terugkeer van opgeofferde creatures</i></p></div>
+        <div class="mini" style="grid-column:1/-1"><p><a class="card" data-card="Bartolomé del Presidio" href="https://scryfall.com/search?q=!%22Bartolom%C3%A9%20del%20Presidio%22" target="_blank" rel="noopener">Bartolomé del Presidio</a> ↔ <a class="card" data-card="Yawgmoth, Thran Physician" href="https://scryfall.com/search?q=!%22Yawgmoth%2C%20Thran%20Physician%22" target="_blank" rel="noopener">Yawgmoth, Thran Physician</a><br><i>gratis sacrifice outlets die direct counters of kaarten opleveren</i></p></div>
+      </div>
+      <h4>3 · Strikte selectie op manakosten (eerste schifting naar ~40)</h4>
+      <div class="ladder" style="--a:var(--c-theme)">
+        <div class="row"><div class="lab" style="--i:4">6+</div><div class="txt"><b>Moet het spel in één beurt kantelen of winnen</b>, anders direct schrappen.</div></div>
+        <div class="row"><div class="lab" style="--i:3">5</div><div class="txt"><b>Direct groot voordeel</b> bij binnenkomst, of een directe dreiging.</div></div>
+        <div class="row"><div class="lab" style="--i:2">4</div><div class="txt"><b>Krachtige synergie-stukken</b> die het deck versnellen (concurreren met een 4-mana Commander).</div></div>
+        <div class="row"><div class="lab" style="--i:1">1–3</div><div class="txt"><b>Efficiënte motor-kaarten</b> die vroeg landen en beurt na beurt waarde blijven leveren.</div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stap 3 -->
+  <article class="step reveal" style="--a:var(--c-draw)">
+    <div class="num">3</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Card Advantage, de verborgen motor</h3><span class="target">12 – 17 kaarten</span></div>
+      <p class="rule">Card advantage betekent dat een kaart je netto <b>méér</b> kaarten oplevert dan je erin stopt.</p>
+      <div class="cols">
+        <div class="mini"><h5>✕ Card selection</h5><p><a class="card" data-card="Faithless Looting" href="https://scryfall.com/search?q=!%22Faithless%20Looting%22" target="_blank" rel="noopener">Faithless Looting</a>: 1 spelen, 2 trekken, 2 weggooien.</p><p style="margin-top:6px;color:var(--text)"><b>−1 + 2 − 2 = netto −1 kaart.</b> Dat is selectie, geen voordeel.</p></div>
+        <div class="mini"><h5>✓ Card advantage</h5><p>Je houdt na het spelen meer kaarten over dan je had. Alleen déze tel je mee in de 12–17.</p></div>
+      </div>
+      <h4>Dichtheid</h4>
+      <div class="meter" data-w="100"><i style="left:0" data-from="0" data-to="70"></i></div>
+      <div class="meter-lab"><span>12 (minimum)</span><span>16 – 17 (voorkeur)</span></div>
+      <h4>Curve: twee derde is goedkoop</h4>
+      <div class="meter" data-w="100"><i style="left:0;--a:var(--c-draw)" data-to="67"></i></div>
+      <div class="meter-lab"><span>≈ 8 van 12 kosten <b style="color:#fff">3 mana of minder</b></span><span>Duurdere (4+) moeten 5+ kaarten tegelijk trekken</span></div>
+      <h4>Synergie met het thema</h4>
+      <p class="rule" style="margin-bottom:4px"><b>Lage mana / herhaalbaar</b></p>
+      <div class="chips">
+        <span class="chip"><a class="card" data-card="Braids, Arisen Nightmare" href="https://scryfall.com/search?q=!%22Braids%2C%20Arisen%20Nightmare%22" target="_blank" rel="noopener">Braids, Arisen Nightmare</a></span><span class="chip"><a class="card" data-card="Breena, the Demagogue" href="https://scryfall.com/search?q=!%22Breena%2C%20the%20Demagogue%22" target="_blank" rel="noopener">Breena, the Demagogue</a></span><span class="chip"><a class="card" data-card="Morbid Opportunist" href="https://scryfall.com/search?q=!%22Morbid%20Opportunist%22" target="_blank" rel="noopener">Morbid Opportunist</a></span><span class="chip"><a class="card" data-card="Welcoming Vampire" href="https://scryfall.com/search?q=!%22Welcoming%20Vampire%22" target="_blank" rel="noopener">Welcoming Vampire</a></span><span class="chip"><a class="card" data-card="Bennie Bracks, Zoologist" href="https://scryfall.com/search?q=!%22Bennie%20Bracks%2C%20Zoologist%22" target="_blank" rel="noopener">Bennie Bracks, Zoologist</a></span><span class="chip"><a class="card" data-card="Skullclamp" href="https://scryfall.com/search?q=!%22Skullclamp%22" target="_blank" rel="noopener">Skullclamp</a></span><span class="chip"><a class="card" data-card="Esper Sentinel" href="https://scryfall.com/search?q=!%22Esper%20Sentinel%22" target="_blank" rel="noopener">Esper Sentinel</a></span><span class="chip"><a class="card" data-card="Black Market Connections" href="https://scryfall.com/search?q=!%22Black%20Market%20Connections%22" target="_blank" rel="noopener">Black Market Connections</a></span>
+      </div>
+      <p class="rule" style="margin-bottom:4px"><b>Explosieve draw</b> (op basis van hoge power/counters)</p>
+      <div class="chips"><span class="chip"><a class="card" data-card="Altar of the Wretched" href="https://scryfall.com/search?q=!%22Altar%20of%20the%20Wretched%22" target="_blank" rel="noopener">Altar of the Wretched</a></span><span class="chip"><a class="card" data-card="Disciple of Bolas" href="https://scryfall.com/search?q=!%22Disciple%20of%20Bolas%22" target="_blank" rel="noopener">Disciple of Bolas</a></span><span class="chip"><a class="card" data-card="Stinging Study" href="https://scryfall.com/search?q=!%22Stinging%20Study%22" target="_blank" rel="noopener">Stinging Study</a></span> <small style="color:var(--muted);align-self:center">← 4 kaarten voor 5 mana</small></div>
+    </div>
+  </article>
+
+  <!-- Stap 4 -->
+  <article class="step reveal" style="--a:var(--c-ramp)">
+    <div class="num">4</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Ramp, mana-versnelling</h3><span class="target">~12 kaarten</span></div>
+      <p class="rule">Je mag standaard maar één land per beurt spelen. Zonder ramp raak je achterop.</p>
+      <div class="cols">
+        <div class="mini"><div class="big">~10</div><h5>Standaard ramp</h5><p>Efficiënt: 1- en 2-mana artifacts, aangevuld met kaarten die ook opoffer-materiaal of graveyard-waarde leveren.</p></div>
+        <div class="mini"><div class="big">2–4</div><h5>Explosive ramp</h5><p>Kaarten die je mana in één klap vermenigvuldigen om het spel af te maken.</p></div>
+      </div>
+      <h4>Klassiekers</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Sol Ring" href="https://scryfall.com/search?q=!%22Sol%20Ring%22" target="_blank" rel="noopener">Sol Ring</a></span><span class="chip"><a class="card" data-card="Arcane Signet" href="https://scryfall.com/search?q=!%22Arcane%20Signet%22" target="_blank" rel="noopener">Arcane Signet</a></span><span class="chip"><a class="card" data-card="Orzhov Signet" href="https://scryfall.com/search?q=!%22Orzhov%20Signet%22" target="_blank" rel="noopener">Orzhov Signet</a></span><span class="chip"><a class="card" data-card="Talisman of Hierarchy" href="https://scryfall.com/search?q=!%22Talisman%20of%20Hierarchy%22" target="_blank" rel="noopener">Talisman of Hierarchy</a></span><span class="chip"><a class="card" data-card="Mind Stone" href="https://scryfall.com/search?q=!%22Mind%20Stone%22" target="_blank" rel="noopener">Mind Stone</a></span><span class="chip"><a class="card" data-card="Fellwar Stone" href="https://scryfall.com/search?q=!%22Fellwar%20Stone%22" target="_blank" rel="noopener">Fellwar Stone</a></span></div>
+      <h4>Thematische ramp</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Solemn Simulacrum" href="https://scryfall.com/search?q=!%22Solemn%20Simulacrum%22" target="_blank" rel="noopener">Solemn Simulacrum</a></span><span class="chip"><a class="card" data-card="Loyal Warhound" href="https://scryfall.com/search?q=!%22Loyal%20Warhound%22" target="_blank" rel="noopener">Loyal Warhound</a></span><span class="chip"><a class="card" data-card="Knight of the White Orchid" href="https://scryfall.com/search?q=!%22Knight%20of%20the%20White%20Orchid%22" target="_blank" rel="noopener">Knight of the White Orchid</a></span><span class="chip"><a class="card" data-card="Smothering Tithe" href="https://scryfall.com/search?q=!%22Smothering%20Tithe%22" target="_blank" rel="noopener">Smothering Tithe</a></span></div>
+      <p class="rule"><i>Solemn Simulacrum</i> geeft een land bij binnenkomst én een kaart bij sterven. <i>Smothering Tithe</i> maakt Treasures om op te offeren.</p>
+      <h4>Explosive ramp</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Pitiless Plunderer" href="https://scryfall.com/search?q=!%22Pitiless%20Plunderer%22" target="_blank" rel="noopener">Pitiless Plunderer</a></span><span class="chip"><a class="card" data-card="Ruthless Technomancer" href="https://scryfall.com/search?q=!%22Ruthless%20Technomancer%22" target="_blank" rel="noopener">Ruthless Technomancer</a></span><span class="chip"><a class="card" data-card="Black Market" href="https://scryfall.com/search?q=!%22Black%20Market%22" target="_blank" rel="noopener">Black Market</a></span><span class="chip"><a class="card" data-card="Ashnod's Altar" href="https://scryfall.com/search?q=!%22Ashnod's%20Altar%22" target="_blank" rel="noopener">Ashnod's Altar</a></span></div>
+      <div class="callout"><i>Ruthless Technomancer</i> offert een grote Hei Bai op voor een enorme hoeveelheid Treasures.</div>
+    </div>
+  </article>
+
+  <!-- Stap 5 -->
+  <article class="step reveal" style="--a:var(--c-int)">
+    <div class="num">5</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Interaction, controle &amp; bescherming</h3><span class="target">~12 kaarten</span></div>
+      <p class="rule">Interaction voorkomt dat tegenstanders winnen en beschermt je eigen bord.</p>
+      <div class="cols">
+        <div class="mini"><div class="big">~10</div><h5>Gerichte kaarten</h5><p>Mix van removal, bescherming en blink (beschermt <i>en</i> herhaalt enters-triggers).</p></div>
+        <div class="mini"><div class="big">2–4</div><h5>Board wipes</h5><p>Veegt het veld schoon als je achterstaat, liefst eenzijdig of met behoud van je eigen waarde.</p></div>
+      </div>
+      <h4>Removal</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Swords to Plowshares" href="https://scryfall.com/search?q=!%22Swords%20to%20Plowshares%22" target="_blank" rel="noopener">Swords to Plowshares</a></span><span class="chip"><a class="card" data-card="Path to Exile" href="https://scryfall.com/search?q=!%22Path%20to%20Exile%22" target="_blank" rel="noopener">Path to Exile</a></span><span class="chip"><a class="card" data-card="Anguished Unmaking" href="https://scryfall.com/search?q=!%22Anguished%20Unmaking%22" target="_blank" rel="noopener">Anguished Unmaking</a></span><span class="chip"><a class="card" data-card="Generous Gift" href="https://scryfall.com/search?q=!%22Generous%20Gift%22" target="_blank" rel="noopener">Generous Gift</a></span><span class="chip"><a class="card" data-card="Stroke of Midnight" href="https://scryfall.com/search?q=!%22Stroke%20of%20Midnight%22" target="_blank" rel="noopener">Stroke of Midnight</a></span><span class="chip"><a class="card" data-card="Deadly Rollick" href="https://scryfall.com/search?q=!%22Deadly%20Rollick%22" target="_blank" rel="noopener">Deadly Rollick</a></span></div>
+      <h4>Bescherming &amp; blink</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Lightning Greaves" href="https://scryfall.com/search?q=!%22Lightning%20Greaves%22" target="_blank" rel="noopener">Lightning Greaves</a></span><span class="chip"><a class="card" data-card="Swiftfoot Boots" href="https://scryfall.com/search?q=!%22Swiftfoot%20Boots%22" target="_blank" rel="noopener">Swiftfoot Boots</a></span><span class="chip"><a class="card" data-card="Flare of Fortitude" href="https://scryfall.com/search?q=!%22Flare%20of%20Fortitude%22" target="_blank" rel="noopener">Flare of Fortitude</a></span><span class="chip"><a class="card" data-card="Ephemerate" href="https://scryfall.com/search?q=!%22Ephemerate%22" target="_blank" rel="noopener">Ephemerate</a></span><span class="chip"><a class="card" data-card="Touch the Spirit Realm" href="https://scryfall.com/search?q=!%22Touch%20the%20Spirit%20Realm%22" target="_blank" rel="noopener">Touch the Spirit Realm</a></span><span class="chip"><a class="card" data-card="Malakir Rebirth" href="https://scryfall.com/search?q=!%22Malakir%20Rebirth%22" target="_blank" rel="noopener">Malakir Rebirth</a></span></div>
+      <h4>Board wipes</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="Final Showdown" href="https://scryfall.com/search?q=!%22Final%20Showdown%22" target="_blank" rel="noopener">Final Showdown</a></span><span class="chip"><a class="card" data-card="Day of Judgment" href="https://scryfall.com/search?q=!%22Day%20of%20Judgment%22" target="_blank" rel="noopener">Day of Judgment</a></span><span class="chip"><a class="card" data-card="Farewell" href="https://scryfall.com/search?q=!%22Farewell%22" target="_blank" rel="noopener">Farewell</a></span><span class="chip"><a class="card" data-card="Damn" href="https://scryfall.com/search?q=!%22Damn%22" target="_blank" rel="noopener">Damn</a></span><span class="chip"><a class="card" data-card="Toxic Deluge" href="https://scryfall.com/search?q=!%22Toxic%20Deluge%22" target="_blank" rel="noopener">Toxic Deluge</a></span></div>
+    </div>
+  </article>
+
+  <!-- Stap 6 -->
+  <article class="step reveal" style="--a:var(--c-land)">
+    <div class="num">6</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Landen &amp; kaarten schrappen</h3><span class="target">38 landen</span></div>
+      <p class="rule">Te weinig landen is een van de grootste oorzaken van verlies. In de uiteindelijke lijst werd 1 land gesneden naar 37 vanwege de lage curve, maar de maker raadt aan om standaard op <b>38</b> te blijven.</p>
+      <h4>De rekensom</h4>
+      <div class="eq">
+        <div class="t" style="--c:var(--c-cmd)"><b>1</b><small>Commander</small></div><span class="o">+</span>
+        <div class="t" style="--c:var(--c-land)"><b>37–38</b><small>Landen</small></div><span class="o">+</span>
+        <div class="t" style="--c:var(--c-draw)"><b>13</b><small>Card adv.</small></div><span class="o">+</span>
+        <div class="t" style="--c:var(--c-ramp)"><b>12</b><small>Ramp</small></div><span class="o">+</span>
+        <div class="t" style="--c:var(--c-int)"><b>12</b><small>Interaction</small></div><span class="o">=</span>
+        <div class="t" style="--c:#fff"><b>75–76</b><small>Kaarten</small></div>
+      </div>
+      <div class="callout">Overgebleven ruimte: <b>~24–25 kaarten</b>. Snoei je ~40 themakaarten daarop terug.</div>
+      <h4>Utility lands met thema-synergie</h4>
+      <div class="chips"><span class="chip"><a class="card" data-card="High Market" href="https://scryfall.com/search?q=!%22High%20Market%22" target="_blank" rel="noopener">High Market</a></span><span class="chip"><a class="card" data-card="Phyrexian Tower" href="https://scryfall.com/search?q=!%22Phyrexian%20Tower%22" target="_blank" rel="noopener">Phyrexian Tower</a></span><span class="chip"><a class="card" data-card="Karn's Bastion" href="https://scryfall.com/search?q=!%22Karn's%20Bastion%22" target="_blank" rel="noopener">Karn's Bastion</a></span></div>
+      <h4>Strategisch snijden op basis van je Commander</h4>
+      <p class="rule">Hei Bai kost 4 mana en heeft direct een creature of artifact nodig om op te offeren. Dus: veel goedkope 1-, 2- en 3-drops, en dure 5- en 6-drops zonder directe impact als eerste eruit.</p>
+      <div class="chips"><span class="chip"><a class="card" data-card="Serra Ascendant" href="https://scryfall.com/search?q=!%22Serra%20Ascendant%22" target="_blank" rel="noopener">Serra Ascendant</a></span><span class="chip"><a class="card" data-card="Shambling Ghast" href="https://scryfall.com/search?q=!%22Shambling%20Ghast%22" target="_blank" rel="noopener">Shambling Ghast</a></span><span class="chip"><a class="card" data-card="Nested Shambler" href="https://scryfall.com/search?q=!%22Nested%20Shambler%22" target="_blank" rel="noopener">Nested Shambler</a></span><span class="chip"><a class="card" data-card="Ichor Wellspring" href="https://scryfall.com/search?q=!%22Ichor%20Wellspring%22" target="_blank" rel="noopener">Ichor Wellspring</a></span></div>
+    </div>
+  </article>
+
+  <!-- Stap 7 -->
+  <article class="step reveal" style="--a:var(--w)">
+    <div class="num">7</div>
+    <div class="step-body">
+      <div class="step-head"><h3>Goldfishing &amp; win conditions</h3><span class="target">3 – 4 finishers</span></div>
+      <p class="rule"><b>Goldfishing</b> is solo testen tegen een denkbeeldige tegenstander.</p>
+      <div class="flow" style="--a:var(--w)">
+        <div>Schud het deck</div><div>Trek een hand van 7 kaarten</div><div>Speel 7 beurten uit</div><div>Bekijk je bord en hand aan het einde van beurt 7</div><div>Stel de cruciale vraag</div>
+      </div>
+      <div class="callout q">"Kan ik met deze opstelling en mijn hand het spel binnen 1–2 beurten winnen, of ligt er een kaart in mijn deck die me direct laat winnen als ik hem nu trek?"</div>
+      <h4>Wat de test liet zien</h4>
+      <p class="rule">Het deck verzamelde veel counters en tokens, maar miste een manier om alle drie de tegenstanders tegelijk uit te schakelen. Alleen aanvallen met één grote Hei Bai duurt te lang en wordt makkelijk geblokt. Gerichte zoekopdrachten op Scryfall leverden finishers op die profiteren van counters en opofferen:</p>
+      <div class="fin" style="--a:var(--w)">
+        <div class="mini"><h5><a class="card" data-card="Marionette Master" href="https://scryfall.com/search?q=!%22Marionette%20Master%22" target="_blank" rel="noopener">Marionette Master</a></h5><p>Levensverlies gelijk aan zijn hoge power telkens als een artifact naar de graveyard gaat.</p></div>
+        <div class="mini"><h5><a class="card" data-card="Faerie Bladecrafter" href="https://scryfall.com/search?q=!%22Faerie%20Bladecrafter%22" target="_blank" rel="noopener">Faerie Bladecrafter</a></h5><p>Groeit mee met counters; bij sterven verliezen alle tegenstanders levens gelijk aan zijn power.</p></div>
+        <div class="mini"><h5><a class="card" data-card="Scavenger's Talent" href="https://scryfall.com/search?q=!%22Scavenger's%20Talent%22" target="_blank" rel="noopener">Scavenger's Talent</a></h5><p>Maakt tokens, millt kaarten en haalt grote finishers terug uit de graveyard.</p></div>
+        <div class="mini"><h5>Straf bij sterven</h5><p><a class="card" data-card="Syr Konrad, the Grim" href="https://scryfall.com/search?q=!%22Syr%20Konrad%2C%20the%20Grim%22" target="_blank" rel="noopener">Syr Konrad, the Grim</a>, <a class="card" data-card="Zulaport Cutthroat" href="https://scryfall.com/search?q=!%22Zulaport%20Cutthroat%22" target="_blank" rel="noopener">Zulaport Cutthroat</a> en <a class="card" data-card="The Meathook Massacre" href="https://scryfall.com/search?q=!%22The%20Meathook%20Massacre%22" target="_blank" rel="noopener">The Meathook Massacre</a> straffen tegenstanders voor elke creature die sterft.</p></div>
+      </div>
+    </div>
+  </article>
+  </div>
+</div>
+</section>
+
+<!-- ======================= DEEL II ======================= -->
+<section class="part" id="principes" style="--a:var(--b)">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="part-head reveal" style="padding-top:50px">
+    <div class="tag">Deel II</div>
+    <h2>8 Geavanceerde Principes</h2>
+    <p>Inzichten die je naar de volgende stap in Commander brengen. Elk principe met een Commander als praktijkvoorbeeld.</p>
+  </div>
+
+  <div class="pgrid reveal">
+    <a href="#p1" style="--a:var(--u)"><div class="n">1</div><b>Multiplayer-effect</b></a>
+    <a href="#p2" style="--a:var(--g)"><div class="n">2</div><b>Deck Resilience</b></a>
+    <a href="#p3" style="--a:var(--r)"><div class="n">3</div><b>Explosive Ramp</b></a>
+    <a href="#p4" style="--a:var(--b)"><div class="n">4</div><b>Soft Combos</b></a>
+    <a href="#p5" style="--a:var(--gold)"><div class="n">5</div><b>Free Stuff</b></a>
+    <a href="#p6" style="--a:#ff8a4c"><div class="n">6</div><b>Hiding Your Power</b></a>
+    <a href="#p7" style="--a:#3fd6c4"><div class="n">7</div><b>Multi-Engines</b></a>
+    <a href="#p8" style="--a:#ff6fb5"><div class="n">8</div><b>Value to Turn Ratio</b></a>
+  </div>
+
+  <!-- P1 -->
+  <article class="principle reveal" id="p1" style="--a:var(--u)">
+    <div class="p-card">
+      <div class="p-banner" data-art="Bilbo, Birthday Celebrant"><span class="bn">1</span><div><small>Voorbeeld · Bilbo, Birthday Celebrant</small><h3>De impact van multiplayer</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Kaarten die triggeren op <i>elke</i> beurt of <i>elke</i> tegenstander worden 3× tot 4× sterker dan in 1-tegen-1.</p>
+        <p>Een tafelronde bestaat uit vier beurten in plaats van twee. Veel spelers onderschatten wat dat doet.</p>
+        <div class="versus" style="margin-top:18px">
+          <div class="vs"><h5>"Whenever a player…" / "each upkeep"</h5>
+            <div class="hbar"><span>Alleen jouw beurt</span><div class="alt" data-w="25">1×</div></div>
+            <div class="hbar"><span>Elke beurt</span><div data-w="100">4×</div></div>
+            <p style="font-size:.82rem;color:var(--muted);margin-top:8px"><a class="card" data-card="Soul Warden" href="https://scryfall.com/search?q=!%22Soul%20Warden%22" target="_blank" rel="noopener">Soul Warden</a>, <a class="card" data-card="Seedborn Muse" href="https://scryfall.com/search?q=!%22Seedborn%20Muse%22" target="_blank" rel="noopener">Seedborn Muse</a>, <a class="card" data-card="Consecrated Sphinx" href="https://scryfall.com/search?q=!%22Consecrated%20Sphinx%22" target="_blank" rel="noopener">Consecrated Sphinx</a></p></div>
+          <div class="vs"><h5>"Whenever an opponent…"</h5>
+            <div class="hbar"><span>1v1</span><div class="alt" data-w="33">1 tegenstander</div></div>
+            <div class="hbar"><span>Commander</span><div data-w="100">3 tegenstanders · +300%</div></div>
+            <p style="font-size:.82rem;color:var(--muted);margin-top:8px"><a class="card" data-card="Rhystic Study" href="https://scryfall.com/search?q=!%22Rhystic%20Study%22" target="_blank" rel="noopener">Rhystic Study</a>, <a class="card" data-card="Mystic Remora" href="https://scryfall.com/search?q=!%22Mystic%20Remora%22" target="_blank" rel="noopener">Mystic Remora</a>, <a class="card" data-card="Smothering Tithe" href="https://scryfall.com/search?q=!%22Smothering%20Tithe%22" target="_blank" rel="noopener">Smothering Tithe</a>, <a class="card" data-card="Authority of the Consuls" href="https://scryfall.com/search?q=!%22Authority%20of%20the%20Consuls%22" target="_blank" rel="noopener">Authority of the Consuls</a>, <a class="card" data-card="Faerie Mastermind" href="https://scryfall.com/search?q=!%22Faerie%20Mastermind%22" target="_blank" rel="noopener">Faerie Mastermind</a>, <a class="card" data-card="Blood Artist" href="https://scryfall.com/search?q=!%22Blood%20Artist%22" target="_blank" rel="noopener">Blood Artist</a></p></div>
+        </div>
+        <h4>De keerzijde: kaarten die zwakker worden</h4>
+        <ul><li>Triggers die alleen afgaan als <i>jij</i> aanvalt, zoals <a class="card" data-card="Laelia, the Blade Reforged" href="https://scryfall.com/search?q=!%22Laelia%2C%20the%20Blade%20Reforged%22" target="_blank" rel="noopener">Laelia, the Blade Reforged</a>.</li>
+            <li>Eenmalige 1-op-1 removal en discard, zoals <a class="card" data-card="Thoughtseize" href="https://scryfall.com/search?q=!%22Thoughtseize%22" target="_blank" rel="noopener">Thoughtseize</a> of standaard <a class="card" data-card="Murder" href="https://scryfall.com/search?q=!%22Murder%22" target="_blank" rel="noopener">Murder</a>: je speelt tegen drie spelers, niet tegen één.</li></ul>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4><p><a class="card" data-card="Bilbo, Birthday Celebrant" href="https://scryfall.com/search?q=!%22Bilbo%2C%20Birthday%20Celebrant%22" target="_blank" rel="noopener">Bilbo, Birthday Celebrant</a> legt op 111 levenspunten alle creatures uit je deck op het veld. De maker gebruikt <a class="card" data-card="Soul Warden" href="https://scryfall.com/search?q=!%22Soul%20Warden%22" target="_blank" rel="noopener">Soul Warden</a>, <a class="card" data-card="Essence Warden" href="https://scryfall.com/search?q=!%22Essence%20Warden%22" target="_blank" rel="noopener">Essence Warden</a>, <a class="card" data-card="Authority of the Consuls" href="https://scryfall.com/search?q=!%22Authority%20of%20the%20Consuls%22" target="_blank" rel="noopener">Authority of the Consuls</a> en <a class="card" data-card="Aetherflux Reservoir" href="https://scryfall.com/search?q=!%22Aetherflux%20Reservoir%22" target="_blank" rel="noopener">Aetherflux Reservoir</a> om op elke beurt en bij elke actie van tegenstanders levenspunten te verzamelen.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P2 -->
+  <article class="principle reveal" id="p2" style="--a:var(--g)">
+    <div class="p-card">
+      <div class="p-banner" data-art="Ratchet, Field Medic"><span class="bn">2</span><div><small>Voorbeeld · Ratchet, Field Medic</small><h3>Deck Resilience</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Maak het moeilijk om jou te doden, moeilijk om je bord te slopen en snel om alles weer op te bouwen.</p>
+        <div class="pillars">
+          <div class="mini"><b>① Moeilijk te doden</b><p>Levenswinst, goede blockers, fog-effecten of afschrikking zoals <a class="card" data-card="Ghostly Prison" href="https://scryfall.com/search?q=!%22Ghostly%20Prison%22" target="_blank" rel="noopener">Ghostly Prison</a> en deathtouch-blockers.</p></div>
+          <div class="mini"><b>② Moeilijk te slopen</b><p>Speel permanents die lastig te verwijderen zijn. Zie de kwetsbaarheidsvolgorde hieronder.</p></div>
+          <div class="mini"><b>③ Snel heropbouwen</b><p>Volle hand, veel mana of graveyard recursion: na een wrath sta je direct weer, tegenstanders zijn leeg.</p></div>
+        </div>
+        <h4>Kwetsbaarheid voor removal en board wipes</h4>
+        <div class="gradient-chain">
+          <span style="background:#ff7a7a">Creatures<br><small>makkelijkst te verwijderen</small></span><em>➔</em>
+          <span style="background:#ffc46b">Artifacts</span><em>➔</em>
+          <span style="background:#c9e27a">Enchantments</span><em>➔</em>
+          <span style="background:#5fd58a">Lands<br><small>moeilijkst te verwijderen</small></span>
+        </div>
+        <div class="callout"><b>Tip:</b> zorg dat je deck niet instort als je Commander 2 of 3 keer wordt weggehaald. Bouw altijd een zelfstandig back-upplan in.</div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4><p><a class="card" data-card="Ratchet, Field Medic" href="https://scryfall.com/search?q=!%22Ratchet%2C%20Field%20Medic%22" target="_blank" rel="noopener">Ratchet, Field Medic</a> ligt op zijn achterkant als <i>Vehicle</i>: geen creature buiten jouw beurt, dus hij ontwijkt veel creature-wipes. Via goedkope levenswinst op instant-speed (zoals <a class="card" data-card="Tinker's Tote" href="https://scryfall.com/search?q=!%22Tinker's%20Tote%22" target="_blank" rel="noopener">Tinker's Tote</a>, <a class="card" data-card="Soul's Attendant" href="https://scryfall.com/search?q=!%22Soul's%20Attendant%22" target="_blank" rel="noopener">Soul's Attendant</a> of <a class="card" data-card="Auriok Champion" href="https://scryfall.com/search?q=!%22Auriok%20Champion%22" target="_blank" rel="noopener">Auriok Champion</a>) transformeert hij tijdens andermans beurten en haalt hij artifacts zoals <a class="card" data-card="Solemn Simulacrum" href="https://scryfall.com/search?q=!%22Solemn%20Simulacrum%22" target="_blank" rel="noopener">Solemn Simulacrum</a> of <a class="card" data-card="Ichor Wellspring" href="https://scryfall.com/search?q=!%22Ichor%20Wellspring%22" target="_blank" rel="noopener">Ichor Wellspring</a> terug uit de graveyard.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P3 -->
+  <article class="principle reveal" id="p3" style="--a:var(--r)">
+    <div class="p-card">
+      <div class="p-banner" data-art="Ovika, Enigma Goliath"><span class="bn">3</span><div><small>Voorbeeld · Ovika, Enigma Goliath</small><h3>Explosive Ramp</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Vermenigvuldig je mana in één beurt (30–40 mana) zodat tegenstanders geen tijd hebben om te reageren.</p>
+        <p>Standaard ramp (<a class="card" data-card="Rampant Growth" href="https://scryfall.com/search?q=!%22Rampant%20Growth%22" target="_blank" rel="noopener">Rampant Growth</a>, <a class="card" data-card="Arcane Signet" href="https://scryfall.com/search?q=!%22Arcane%20Signet%22" target="_blank" rel="noopener">Arcane Signet</a>) brengt je elke beurt één stapje vooruit. Explosive ramp verdubbelt of verdrievoudigt je mana in één enkele beurt.</p>
+        <div class="versus" style="margin-top:18px">
+          <div class="vs"><h5>Wat telt als explosive ramp?</h5>
+            <ul style="margin-left:18px;font-size:.9rem;color:#c7c5da">
+              <li><b>Vermenigvuldigers &amp; rituelen:</b> <a class="card" data-card="Phyrexian Altar" href="https://scryfall.com/search?q=!%22Phyrexian%20Altar%22" target="_blank" rel="noopener">Phyrexian Altar</a>, <a class="card" data-card="Ashnod's Altar" href="https://scryfall.com/search?q=!%22Ashnod's%20Altar%22" target="_blank" rel="noopener">Ashnod's Altar</a>, <a class="card" data-card="Mana Echoes" href="https://scryfall.com/search?q=!%22Mana%20Echoes%22" target="_blank" rel="noopener">Mana Echoes</a>, <a class="card" data-card="Jeska's Will" href="https://scryfall.com/search?q=!%22Jeska's%20Will%22" target="_blank" rel="noopener">Jeska's Will</a>, <a class="card" data-card="Songs of the Damned" href="https://scryfall.com/search?q=!%22Songs%20of%20the%20Damned%22" target="_blank" rel="noopener">Songs of the Damned</a>, <a class="card" data-card="Cabal Coffers" href="https://scryfall.com/search?q=!%22Cabal%20Coffers%22" target="_blank" rel="noopener">Cabal Coffers</a>, <a class="card" data-card="Nykthos, Shrine to Nyx" href="https://scryfall.com/search?q=!%22Nykthos%2C%20Shrine%20to%20Nyx%22" target="_blank" rel="noopener">Nykthos, Shrine to Nyx</a></li>
+              <li><b>Kosten omzeilen:</b> <a class="card" data-card="Omniscience" href="https://scryfall.com/search?q=!%22Omniscience%22" target="_blank" rel="noopener">Omniscience</a>, <a class="card" data-card="Bolas's Citadel" href="https://scryfall.com/search?q=!%22Bolas's%20Citadel%22" target="_blank" rel="noopener">Bolas's Citadel</a></li>
+              <li><b>Extra turns:</b> <a class="card" data-card="Time Warp" href="https://scryfall.com/search?q=!%22Time%20Warp%22" target="_blank" rel="noopener">Time Warp</a> is in feite een hele extra beurt aan mana en aanvallen</li></ul></div>
+          <div class="vs"><h5>Richtlijn per bracket (aantal stukken)</h5>
+            <div class="hbar"><span>Bracket 2 · Core</span><div data-w="22">~2</div></div>
+            <div class="hbar"><span>Bracket 3 · Upgraded</span><div data-w="55">3 – 5</div></div>
+            <div class="hbar"><span>Bracket 4 · Optimized</span><div data-w="100">~9</div></div>
+            <h5 style="margin-top:20px">Waarom het wint</h5>
+            <div class="hbar"><span>Beurt start</span><div class="alt" data-w="20">7 mana</div></div>
+            <div class="hbar"><span>Einde beurt</span><div data-w="100">35 mana</div></div>
+            <p style="font-size:.82rem;color:var(--muted);margin-top:6px">Het venster waarin tegenstanders kunnen ingrijpen krimpt tot vaak één kans.</p></div>
+        </div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4><p><a class="card" data-card="Ovika, Enigma Goliath" href="https://scryfall.com/search?q=!%22Ovika%2C%20Enigma%20Goliath%22" target="_blank" rel="noopener">Ovika, Enigma Goliath</a> kost 7 mana en wint vaak de beurt nadat hij op tafel komt. Door non-creature spells te spelen (<a class="card" data-card="Kindred Discovery" href="https://scryfall.com/search?q=!%22Kindred%20Discovery%22" target="_blank" rel="noopener">Kindred Discovery</a>, <a class="card" data-card="Shared Animosity" href="https://scryfall.com/search?q=!%22Shared%20Animosity%22" target="_blank" rel="noopener">Shared Animosity</a>) maakt hij enorme aantallen Goblin-tokens. Via <a class="card" data-card="Phyrexian Altar" href="https://scryfall.com/search?q=!%22Phyrexian%20Altar%22" target="_blank" rel="noopener">Phyrexian Altar</a>, <a class="card" data-card="Skirk Prospector" href="https://scryfall.com/search?q=!%22Skirk%20Prospector%22" target="_blank" rel="noopener">Skirk Prospector</a> of <a class="card" data-card="Battle Hymn" href="https://scryfall.com/search?q=!%22Battle%20Hymn%22" target="_blank" rel="noopener">Battle Hymn</a> worden die 30 tot 40 mana om het deck leeg te trekken en de tafel te verslaan.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P4 -->
+  <article class="principle reveal" id="p4" style="--a:var(--b)">
+    <div class="p-card">
+      <div class="p-banner" data-art="Ayli, Eternal Pilgrim"><span class="bn">4</span><div><small>Voorbeeld · Ayli, Eternal Pilgrim</small><h3>Soft Combos</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Bouw herhaalbare loops die enorme waarde genereren zonder het spel direct "saai" oneindig te winnen.</p>
+        <div class="versus">
+          <div class="vs"><h5>Klassieke combo</h5><p style="font-size:.92rem;color:#c7c5da">Twee kaarten, oneindig, direct gewonnen. Bijvoorbeeld <a class="card" data-card="Thassa's Oracle" href="https://scryfall.com/search?q=!%22Thassa's%20Oracle%22" target="_blank" rel="noopener">Thassa's Oracle</a> + <a class="card" data-card="Demonic Consultation" href="https://scryfall.com/search?q=!%22Demonic%20Consultation%22" target="_blank" rel="noopener">Demonic Consultation</a>. Wint vanuit het niets en voelt in casual potjes vaak saai.</p></div>
+          <div class="vs"><h5>Soft combo</h5><p style="font-size:.92rem;color:#c7c5da">Een herhaalbare of oneindige loop waarmee je <b>niet</b> direct wint, maar wel onbeperkt resources of triggers genereert zolang je er mana of moeite in stopt.</p></div>
+        </div>
+        <h4>Voordelen</h4>
+        <ul><li>Enorme adrenalinekick en slimme keuzes.</li><li>Tegenstanders krijgen nog de kans om te reageren voordat je de trekker overhaalt.</li></ul>
+        <div class="p-ex"><h4>Praktijkvoorbeeld: de Sun Titan-loop</h4>
+          <div class="loop">
+            <svg viewBox="0 0 360 290"><path class="spin" d="M180 50 C 330 70, 330 230, 255 235" fill="none" stroke="#a678ff" stroke-width="2.4" stroke-dasharray="7 7"/><path class="spin" d="M255 235 C 200 270, 160 270, 105 235" fill="none" stroke="#a678ff" stroke-width="2.4" stroke-dasharray="7 7"/><path class="spin" d="M105 235 C 30 230, 30 70, 180 50" fill="none" stroke="#a678ff" stroke-width="2.4" stroke-dasharray="7 7"/></svg>
+            <div class="nd" style="left:50%;top:16%"><b>Sun Titan sterft</b>met Kaya's Ghostform</div>
+            <div class="nd" style="left:80%;top:80%"><b>Titan keert terug</b>via Ghostform</div>
+            <div class="nd" style="left:20%;top:80%"><b>Eigen trigger</b>haalt Ghostform terug</div>
+          </div>
+          <p><a class="card" data-card="Sun Titan" href="https://scryfall.com/search?q=!%22Sun%20Titan%22" target="_blank" rel="noopener">Sun Titan</a> krijgt <a class="card" data-card="Kaya's Ghostform" href="https://scryfall.com/search?q=!%22Kaya's%20Ghostform%22" target="_blank" rel="noopener">Kaya's Ghostform</a> (of <a class="card" data-card="Animate Dead" href="https://scryfall.com/search?q=!%22Animate%20Dead%22" target="_blank" rel="noopener">Animate Dead</a> / <a class="card" data-card="Gift of Immortality" href="https://scryfall.com/search?q=!%22Gift%20of%20Immortality%22" target="_blank" rel="noopener">Gift of Immortality</a>). Elke dood brengt hem terug, en zijn eigen trigger haalt de Aura weer uit de graveyard. Met <a class="card" data-card="Ashnod's Altar" href="https://scryfall.com/search?q=!%22Ashnod's%20Altar%22" target="_blank" rel="noopener">Ashnod's Altar</a> levert dit oneindig kleurloze mana en death triggers op, of met Ayli zelf enorme hoeveelheden levens voor 1 mana per keer, zonder dat het potje direct "op slot" zit.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P5 -->
+  <article class="principle reveal" id="p5" style="--a:var(--gold)">
+    <div class="p-card">
+      <div class="p-banner" data-art="Rocco, Street Chef"><span class="bn">5</span><div><small>Voorbeeld · Rocco, Street Chef</small><h3>Free Stuff</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Genereer waarde (tokens, kaarten, mana) en speel interactie zonder zelf mana te hoeven uitgeven.</p>
+        <p>Mana is je belangrijkste beperkende factor. Kaarten die elke beurt automatisch iets opleveren geven je een enorme tempovoorsprong.</p>
+        <div class="versus" style="margin-top:18px">
+          <div class="vs"><h5>⚙ Gratis waarde-generatoren</h5><div class="chips"><span class="chip"><a class="card" data-card="Phyrexian Arena" href="https://scryfall.com/search?q=!%22Phyrexian%20Arena%22" target="_blank" rel="noopener">Phyrexian Arena</a></span><span class="chip"><a class="card" data-card="Black Market Connections" href="https://scryfall.com/search?q=!%22Black%20Market%20Connections%22" target="_blank" rel="noopener">Black Market Connections</a></span><span class="chip"><a class="card" data-card="Smothering Tithe" href="https://scryfall.com/search?q=!%22Smothering%20Tithe%22" target="_blank" rel="noopener">Smothering Tithe</a></span><span class="chip"><a class="card" data-card="Bitterblossom" href="https://scryfall.com/search?q=!%22Bitterblossom%22" target="_blank" rel="noopener">Bitterblossom</a></span><span class="chip"><a class="card" data-card="Tendershoot Dryad" href="https://scryfall.com/search?q=!%22Tendershoot%20Dryad%22" target="_blank" rel="noopener">Tendershoot Dryad</a></span></div></div>
+          <div class="vs"><h5>🛡 Gratis interactie</h5><div class="chips"><span class="chip"><a class="card" data-card="Fierce Guardianship" href="https://scryfall.com/search?q=!%22Fierce%20Guardianship%22" target="_blank" rel="noopener">Fierce Guardianship</a></span><span class="chip"><a class="card" data-card="Deflecting Swat" href="https://scryfall.com/search?q=!%22Deflecting%20Swat%22" target="_blank" rel="noopener">Deflecting Swat</a></span><span class="chip"><a class="card" data-card="Deadly Rollick" href="https://scryfall.com/search?q=!%22Deadly%20Rollick%22" target="_blank" rel="noopener">Deadly Rollick</a></span><span class="chip"><a class="card" data-card="Flawless Maneuver" href="https://scryfall.com/search?q=!%22Flawless%20Maneuver%22" target="_blank" rel="noopener">Flawless Maneuver</a></span><span class="chip"><a class="card" data-card="Flare of Fortitude" href="https://scryfall.com/search?q=!%22Flare%20of%20Fortitude%22" target="_blank" rel="noopener">Flare of Fortitude</a></span></div><p style="font-size:.85rem;color:var(--muted)">Tap volledig uit om je bord te bouwen en blijf toch beschermd tegen removal of wraths.</p></div>
+        </div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4><p><a class="card" data-card="Rocco, Street Chef" href="https://scryfall.com/search?q=!%22Rocco%2C%20Street%20Chef%22" target="_blank" rel="noopener">Rocco, Street Chef</a> deelt aan het einde van elke beurt gratis kaarten uit in exile voor alle spelers. Telkens als <i>iemand</i> een kaart vanuit exile speelt, krijg jij een +1/+1 counter én een Food token. Met <a class="card" data-card="Inspiring Statuary" href="https://scryfall.com/search?q=!%22Inspiring%20Statuary%22" target="_blank" rel="noopener">Inspiring Statuary</a>, <a class="card" data-card="Jaheira, Friend of the Forest" href="https://scryfall.com/search?q=!%22Jaheira%2C%20Friend%20of%20the%20Forest%22" target="_blank" rel="noopener">Jaheira, Friend of the Forest</a> of <a class="card" data-card="Night of the Sweets' Revenge" href="https://scryfall.com/search?q=!%22Night%20of%20the%20Sweets'%20Revenge%22" target="_blank" rel="noopener">Night of the Sweets' Revenge</a> levert die Food ook nog gratis mana op.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P6 -->
+  <article class="principle reveal" id="p6" style="--a:#ff8a4c">
+    <div class="p-card">
+      <div class="p-banner" data-art="Orthion, Hero of Lavabrink"><span class="bn">6</span><div><small>Voorbeeld · Orthion, Hero of Lavabrink</small><h3>Hiding Your Power</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Verberg je dreiging in je hand of achter complexe bordstates tot je het potje in één beurt beslist.</p>
+        <p>Commander is sociaal met vier spelers: wie zichtbaar voorop ligt, trekt de removal van de andere drie. Win door een dreiging te zijn zonder eruit te zien als een dreiging.</p>
+        <div class="versus" style="margin-top:18px">
+          <div class="vs"><h5>① Verberg het in je hand</h5><p style="font-size:.92rem;color:#c7c5da">Speel je belangrijkste combo-stukken of haste-enablers niet vroegtijdig uit als je er nog niets mee kunt. Houd ze vast tot je genoeg mana hebt om in één beurt toe te slaan.</p></div>
+          <div class="vs"><h5>② Verberg het achter complexiteit</h5><p style="font-size:.92rem;color:#c7c5da">Veel kleine, schijnbaar onschuldige permanents maken het voor tegenstanders lastig om in te schatten hoe dodelijk de optelsom is.</p></div>
+        </div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4>
+          <div class="eq" style="margin-top:0"><div class="t" style="--c:#ff8a4c"><b>9</b><small>mana</small></div><span class="o">→</span><div class="t" style="--c:#ff8a4c"><b>1</b><small>grote creature</small></div><span class="o">→</span><div class="t" style="--c:#ff8a4c"><b>5</b><small>kopieën</small></div><span class="o">→</span><div class="t" style="--c:#ff5d5d"><b>3</b><small>tegenstanders uit</small></div></div>
+          <p><a class="card" data-card="Orthion, Hero of Lavabrink" href="https://scryfall.com/search?q=!%22Orthion%2C%20Hero%20of%20Lavabrink%22" target="_blank" rel="noopener">Orthion, Hero of Lavabrink</a> oogt lang als een onschuldig mono-rood deck met landen, mana rocks en kleine creatures. Bij 9 mana speelt hij één enorme creature uit zijn hand (<a class="card" data-card="Terror of the Peaks" href="https://scryfall.com/search?q=!%22Terror%20of%20the%20Peaks%22" target="_blank" rel="noopener">Terror of the Peaks</a>, <a class="card" data-card="Combustible Gearhulk" href="https://scryfall.com/search?q=!%22Combustible%20Gearhulk%22" target="_blank" rel="noopener">Combustible Gearhulk</a> of <a class="card" data-card="Fanatic of Mogis" href="https://scryfall.com/search?q=!%22Fanatic%20of%20Mogis%22" target="_blank" rel="noopener">Fanatic of Mogis</a>) en maakt er 5 kopieën van om alle drie de tegenstanders in één klap uit te schakelen.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P7 -->
+  <article class="principle reveal" id="p7" style="--a:#3fd6c4">
+    <div class="p-card">
+      <div class="p-banner" data-art="Kastral, the Windcrested"><span class="bn">7</span><div><small>Voorbeeld · Kastral, the Windcrested</small><h3>Multi-Engines</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Gebruik kaarten (vooral in je Command Zone) die tegelijkertijd ramp, card draw én winstconditie zijn.</p>
+        <p>Elk deck heeft drie basistaken nodig. Een <b>multi-engine</b> is één kaart die ze allemaal vervult. Als je Commander dat is, heb je altijd een werkend plan in de Command Zone en raakt je deck nooit zonder brandstof.</p>
+        <div class="venn"><div class="v1">Ramp</div><div class="v2">Card Advantage</div><div class="v3">Win-plan</div><span class="core">MULTI-<br>ENGINE</span></div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4>
+          <p style="margin-bottom:12px"><a class="card" data-card="Kastral, the Windcrested" href="https://scryfall.com/search?q=!%22Kastral%2C%20the%20Windcrested%22" target="_blank" rel="noopener">Kastral, the Windcrested</a> triggert wanneer een of meer Birds die je bestuurt gevechtsschade doen aan een speler. Je kiest uit drie opties die precies die drie pilaren dekken:</p>
+          <div class="pillars">
+            <div class="mini"><b>1 · Bird gratis spelen</b><p>Uit hand of graveyard.<br><span style="color:var(--g)">Ramp + recursion</span></p></div>
+            <div class="mini"><b>2 · Een kaart trekken</b><p><span style="color:var(--u)">Card advantage</span></p></div>
+            <div class="mini"><b>3 · +1/+1 counter</b><p>Op elke Bird die je bestuurt.<br><span style="color:var(--r)">Win-plan / bordgroei</span></p></div>
+          </div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- P8 -->
+  <article class="principle reveal" id="p8" style="--a:#ff6fb5">
+    <div class="p-card">
+      <div class="p-banner" data-art="Jegantha, the Wellspring"><span class="bn">8</span><div><small>Voorbeeld · Jegantha, the Wellspring</small><h3>Value to Turn Ratio</h3></div></div>
+      <div class="p-body">
+        <p class="p-one">Win door per beurt sneller boven de standaard 1-land-en-1-kaart-per-beurt-curve uit te stijgen dan de rest.</p>
+        <p>Volgens de maker de allerbelangrijkste les, die al het bovenstaande samenbrengt.</p>
+        <h4>De nulmeting: standaard Magic</h4>
+        <p>Geen ramp, geen card draw, geen extra triggers. Je start met 7 kaarten en trekt er 1 per beurt. In beurt 7 heb je 14 kaarten gezien: 7 landen en 7 spreuken (1-drop t/m 7-drop).</p>
+        <div class="big-math">1 + 2 + 3 + 4 + 5 + 6 + 7 = <b>28 mana</b> aan waarde op tafel, en 0 kaarten in je hand</div>
+        <svg class="chart" id="tempo" viewBox="0 0 640 320" role="img" aria-label="Mana aan waarde op bord per beurt: standaard tempo versus winnend tempo"></svg>
+        <div class="legend-inline"><span><i style="background:#8d8aa8"></i>Standaard tempo (som 1…n)</span><span><i style="background:#ff6fb5"></i>Winnend tempo (illustratief, 45 in beurt 7)</span></div>
+        <div class="versus" style="margin-top:22px">
+          <div class="vs"><h5>↑ Omhoog versnellen</h5><p style="font-size:.92rem;color:#c7c5da">Ramp, card draw, cascade, gratis spreuken en untap-effecten. Bijvoorbeeld 45 mana aan waarde op tafel én nog 6 kaarten in je hand in beurt 7.</p></div>
+          <div class="vs"><h5>↓ Tegenstanders omlaag duwen</h5><p style="font-size:.92rem;color:#c7c5da">Een goed getimede board wipe of interaction zet tegenstanders terug van 28 mana aan waarde naar 0, terwijl jijzelf doorbouwt.</p></div>
+        </div>
+        <div class="p-ex"><h4>Praktijkvoorbeeld</h4><p><a class="card" data-card="Jegantha, the Wellspring" href="https://scryfall.com/search?q=!%22Jegantha%2C%20the%20Wellspring%22" target="_blank" rel="noopener">Jegantha, the Wellspring</a> (een 5/5 die voor 5 verschillende kleuren mana tapt) gebruikt untap-effecten zoals <a class="card" data-card="Seedborn Muse" href="https://scryfall.com/search?q=!%22Seedborn%20Muse%22" target="_blank" rel="noopener">Seedborn Muse</a>, <a class="card" data-card="Kiora's Follower" href="https://scryfall.com/search?q=!%22Kiora's%20Follower%22" target="_blank" rel="noopener">Kiora's Follower</a> en <a class="card" data-card="Drumbellower" href="https://scryfall.com/search?q=!%22Drumbellower%22" target="_blank" rel="noopener">Drumbellower</a> om op <i>elke</i> beurt aan tafel 5 mana te maken. Samen met flash en cascade (<a class="card" data-card="Maelstrom Wanderer" href="https://scryfall.com/search?q=!%22Maelstrom%20Wanderer%22" target="_blank" rel="noopener">Maelstrom Wanderer</a>, <a class="card" data-card="Imoti, Celebrant of Bounty" href="https://scryfall.com/search?q=!%22Imoti%2C%20Celebrant%20of%20Bounty%22" target="_blank" rel="noopener">Imoti, Celebrant of Bounty</a>) speelt hij tijdens andermans beurten gratis spreuken en bouwt hij een onoverbrugbare voorsprong op.</p></div>
+      </div>
+    </div>
+  </article>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="pips" style="margin-bottom:12px"><i class="pip w"></i><i class="pip u"></i><i class="pip b"></i><i class="pip r"></i><i class="pip g"></i></div>
+    <p>Samenvatting van de video's <b>"How to Build a Commander Deck from Scratch"</b> en <b>"In 29 minutes, I will change how you think about Commander Forever"</b> van Commander Challenge.</p>
+    <p>Kaartafbeeldingen en -gegevens via <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Magic: The Gathering is een handelsmerk van Wizards of the Coast. Dit is een onofficieel fanproject, niet gelieerd aan of goedgekeurd door Wizards of the Coast.</p>
+  </div>
+</footer>
+<a href="#top" class="to-top" id="toTop" aria-label="Naar boven">↑</a>
+
+<script>
+(function(){
+  var API='https://api.scryfall.com/cards/named?format=image&fuzzy=';
+  function img(name,ver){return API+encodeURIComponent(name)+'&version='+(ver||'normal');}
+
+  // hero + banner art
+  document.querySelectorAll('[data-art]').forEach(function(el){
+    var u=img(el.dataset.art,'art_crop');
+    var t=new Image();t.onload=function(){el.style.backgroundImage='url("'+u+'")';};t.src=u;
+  });
+  document.querySelectorAll('img[data-card]').forEach(function(el){
+    el.src=img(el.dataset.card,'normal');el.onerror=function(){el.style.display='none'};
+  });
+
+  // card hover preview
+  var pv=document.getElementById('preview'),pi=pv.querySelector('img');
+  function move(e){
+    var w=250,h=350,x=e.clientX+22,y=e.clientY-h/2;
+    if(x+w>innerWidth-10)x=e.clientX-w-22;
+    y=Math.max(10,Math.min(y,innerHeight-h-10));
+    pv.style.left=x+'px';pv.style.top=y+'px';
+  }
+  document.addEventListener('mouseover',function(e){
+    var a=e.target.closest&&e.target.closest('a.card[data-card]');
+    if(!a)return;
+    pi.src=img(a.dataset.card);pv.classList.add('show');move(e);
+  });
+  document.addEventListener('mousemove',function(e){if(pv.classList.contains('show'))move(e);});
+  document.addEventListener('mouseout',function(e){
+    var a=e.target.closest&&e.target.closest('a.card[data-card]');
+    if(a)pv.classList.remove('show');
+  });
+  pi.onerror=function(){pv.classList.remove('show')};
+
+  // deck waffle
+  var cats=[
+    {k:'cmd',n:'Commander',c:1,col:'var(--c-cmd)',d:'Jouw leider in de command zone'},
+    {k:'land',n:'Landen',c:37,col:'var(--c-land)',d:'37–38, nooit minder dan nodig'},
+    {k:'draw',n:'Card Advantage',c:13,col:'var(--c-draw)',d:'12–17, netto extra kaarten'},
+    {k:'ramp',n:'Ramp',c:12,col:'var(--c-ramp)',d:'~10 gewoon + 2–4 explosief'},
+    {k:'int',n:'Interaction',c:12,col:'var(--c-int)',d:'~10 gericht + 2–4 board wipes'},
+    {k:'theme',n:'Thema & Finishers',c:25,col:'var(--c-theme)',d:'Synergie + 3–4 win conditions'}
+  ];
+  var waffle=document.getElementById('waffle'),legend=document.getElementById('legend'),bar=document.getElementById('bar100');
+  cats.forEach(function(ct){
+    for(var i=0;i<ct.c;i++){var s=document.createElement('i');s.style.setProperty('--c',ct.col);s.dataset.k=ct.k;s.style.transitionDelay=(Math.random()*0.9)+'s';waffle.appendChild(s);}
+    var b=document.createElement('button');b.style.setProperty('--c',ct.col);b.dataset.k=ct.k;
+    b.innerHTML='<span class="sw"></span><span><b style="font-size:1rem;font-family:Inter;color:var(--text)">'+ct.n+'</b><small>'+ct.d+'</small></span><b>'+ct.c+'</b>';
+    legend.appendChild(b);
+    var d=document.createElement('div');d.style.setProperty('--c',ct.col);d.dataset.w=ct.c;d.textContent=ct.c>4?ct.c:'';bar.appendChild(d);
+  });
+  function hl(k){
+    waffle.classList.toggle('dim',!!k);
+    waffle.querySelectorAll('i').forEach(function(i){i.classList.toggle('hl',i.dataset.k===k)});
+    legend.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  }
+  var cur=null;
+  legend.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=(cur===b.dataset.k)?null:b.dataset.k;hl(cur);});
+  legend.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(b)hl(b.dataset.k);});
+  legend.addEventListener('mouseleave',function(){hl(cur);});
+
+  // tempo chart
+  var std=[1,3,6,10,15,21,28],win=[1,3,7,13,22,33,45];
+  var X=function(i){return 60+i*(540/6)},Y=function(v){return 270-v*(240/50)};
+  var h='';
+  [0,10,20,30,40,50].forEach(function(v){h+='<line x1="60" x2="600" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.08)"/><text x="48" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';});
+  for(var i=0;i<7;i++)h+='<text x="'+X(i)+'" y="296" text-anchor="middle">Beurt '+(i+1)+'</text>';
+  function path(a){return a.map(function(v,i){return(i?'L':'M')+X(i)+' '+Y(v)}).join(' ')}
+  h+='<path d="'+path(win)+' L'+X(6)+' '+Y(std[6])+' '+std.slice().reverse().map(function(v,i){return'L'+X(6-i)+' '+Y(v)}).join(' ')+'Z" fill="rgba(255,111,181,.10)"/>';
+  h+='<path class="ln draw" d="'+path(std)+'" stroke="#8d8aa8"/><path class="ln draw" d="'+path(win)+'" stroke="#ff6fb5"/>';
+  h+='<circle class="dot" cx="'+X(6)+'" cy="'+Y(28)+'" r="5" fill="#8d8aa8"/><circle class="dot" cx="'+X(6)+'" cy="'+Y(45)+'" r="5" fill="#ff6fb5"/>';
+  h+='<text class="dot" x="'+(X(6)-10)+'" y="'+(Y(28)+22)+'" text-anchor="end" style="fill:#c9c7dc;font-weight:700">28</text><text class="dot" x="'+(X(6)-10)+'" y="'+(Y(45)-10)+'" text-anchor="end" style="fill:#ff9fd0;font-weight:700">45</text>';
+  document.getElementById('tempo').innerHTML=h;
+
+  // reveal + animated bits
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
+    el.querySelectorAll('.hbar div[data-w]').forEach(function(b){b.style.width=b.dataset.w+'%'});
+    el.querySelectorAll('.meter i[data-to]').forEach(function(m){m.style.width=m.dataset.to+'%'});
+    if(el.classList.contains('deck')){waffle.classList.add('in');bar.querySelectorAll('div').forEach(function(d){d.style.width=d.dataset.w+'%'});}
+    var ch=el.querySelector('.chart');if(ch)ch.classList.add('in');
+    io.unobserve(el);
+  })},{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // counters
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target,to=+el.dataset.count,t0=performance.now();
+    (function f(t){var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+    co.unobserve(el);
+  })});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+
+  // scroll: progress, to-top, nav
+  var pg=document.getElementById('progress'),tt=document.getElementById('toTop'),nl=document.querySelectorAll('.links a');
+  function sc(){
+    var h=document.documentElement,max=h.scrollHeight-innerHeight;
+    pg.style.width=(max>0?scrollY/max*100:0)+'%';tt.classList.toggle('show',scrollY>600);
+    var on='';['blauwdruk','principes'].forEach(function(id){var r=document.getElementById(id).getBoundingClientRect();if(r.top<innerHeight*.4&&r.bottom>innerHeight*.4)on=id;});
+    nl.forEach(function(a){a.classList.toggle('on',a.dataset.sec===on)});
+  }
+  addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
+</body>
+</html>
